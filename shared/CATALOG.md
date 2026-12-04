@@ -8,9 +8,10 @@ curated entries. Legacy templates remain separate and are not implicitly managed
 
 Run these configs from the consumer repository root using
 `thoth run --config <filename>`. They require Thoth with input-pipeline/Lua/shell
-support, `/bin/sh`, Node.js 24+, npm/npx, and the `maat-ostraca` package. The
-package is currently unpinned and may require npm registry access. Output goes
-to `thoth-meta/` (durable YAML) and `temp/` (debug JSON); consumers should ignore
+support, a POSIX shell, Node.js 24+, and npm/npx. The Go pipelines pass source
+paths as positional arguments and pin `maat-ostraca@0.9.0`. The TypeScript pipeline uses an
+unpinned Maat package. The first run may require npm registry access. Output goes
+to `thoth-meta/` (durable YAML) and `temp/` (debug JSON). Consumers should ignore
 the debug directory. No executable bit is required for these CUE files.
 
 | Canonical path | Purpose | Verified consumers |
@@ -65,6 +66,21 @@ tracked Python files exactly once, including release scripts, pytest functions,
 and unittest methods. A second run preserved structural and curated metadata.
 Other Python consumers have not yet been verified. Consumer remote integration
 is pending a published immutable reserve commit containing these files.
+
+## Go GitHub CLI extension repository checks
+
+`go/gh-extension/e2e/repo_organisation/` contains the shared Python unittest
+suite for Go GitHub CLI extension repositories. Map each Python file to the
+same path under the consumer's `e2e/repo_organisation/`, including
+`__init__.py`. The files require Git and Python 3.9 or later and run from the
+consumer checkout. They cover repository documentation, Flarebyte settings,
+workflow triggers, ignore rules, Thoth metadata, and local Corkboard layout.
+No executable bit is required.
+
+Run `python3 -B -m unittest discover -s e2e -t e2e -p 'test_*.py'` from the
+consumer root. The suite was verified in `flarebyte/gh-ludex`, and all
+nine promoted files match that consumer byte-for-byte. Other repositories
+may need to align their repository configuration before adopting the suite.
 
 ## Updating consumers
 
