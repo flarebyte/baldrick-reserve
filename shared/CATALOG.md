@@ -82,6 +82,17 @@ consumer root. The suite was verified in `flarebyte/gh-ludex`, and all
 nine promoted files match that consumer byte-for-byte. Other repositories
 may need to align their repository configuration before adopting the suite.
 
+## Go GitHub CLI extension PR readiness
+
+Map `go/gh-extension/ready.sh` to `ready.sh` in the consumer checkout.
+Run `bash ./ready.sh` with Git, GitHub CLI, and the Flarebyte extension
+installed. The checkout needs a local `main` or `origin/main` for comparison
+and a `main.project.yaml` file. The script runs Flarebyte formatting, lint,
+tests, duplicate-code detection, complexity, metadata, and end-to-end checks
+before checking the current branch and project file.
+
+Initial consumer: `flarebyte/gh-ludex`.
+
 ## Updating consumers
 
 Change the canonical file here, validate the declared consumers, commit and
