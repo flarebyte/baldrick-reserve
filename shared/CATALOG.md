@@ -77,6 +77,12 @@ consumer checkout. They cover repository documentation, Flarebyte settings,
 workflow triggers, ignore rules, Thoth metadata, and local Corkboard layout.
 No executable bit is required.
 
+Set the release version directly with `release.version` in
+`.gh-flarebyte.cue` for new extensions. An existing project can use
+`release.versionSource` with `main.project.yaml` when that file also stores
+other project metadata. Move a standalone version into the Flarebyte
+configuration and remove the version-only YAML file.
+
 Run `python3 -B -m unittest discover -s e2e -t e2e -p 'test_*.py'` from the
 consumer root. The suite was verified in `flarebyte/gh-ludex`, and all
 nine promoted files match that consumer byte-for-byte. Other repositories
@@ -87,9 +93,9 @@ may need to align their repository configuration before adopting the suite.
 Map `go/gh-extension/ready.sh` to `ready.sh` in the consumer checkout.
 Run `bash ./ready.sh` with Git, GitHub CLI, and the Flarebyte extension
 installed. The checkout needs a local `main` or `origin/main` for comparison
-and a `main.project.yaml` file. The script runs Flarebyte formatting, lint,
-tests, duplicate-code detection, complexity, metadata, and end-to-end checks
-before checking the current branch and project file.
+and a release version configured in Flarebyte. The script runs Flarebyte
+formatting, lint, coverage, duplicate-code detection, complexity, metadata,
+end-to-end tests, and the version comparison before checking the current branch.
 
 Initial consumer: `flarebyte/gh-ludex`.
 
