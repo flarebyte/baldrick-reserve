@@ -36,8 +36,9 @@ Templates, schemas, and acceptance tests used across the Baldrick toolchain.
 
 Files under `shared/<language>/<profile>/<consumer-relative-path>` are canonical
 files copied unchanged into compatible repositories. Profiles describe the
-compatibility group (`all`, `cli`, `gh`, or `library`); language names are written
-in full. See [shared/CATALOG.md](shared/CATALOG.md) for prerequisites, verified
+compatibility group (for example `all`, `cli`, or `gh-extension`).
+Standalone Go CLIs use `go/all` and `go/cli`. Go GitHub CLI extensions can
+also use checks from `go/gh-extension`. See [shared/CATALOG.md](shared/CATALOG.md) for prerequisites, verified
 consumers, and sync guidance. Existing template and schema paths remain in place.
 
 ## Use From Other Repos

@@ -67,6 +67,49 @@ and unittest methods. A second run preserved structural and curated metadata.
 Other Python consumers have not yet been verified. Consumer remote integration
 is pending a published immutable reserve commit containing these files.
 
+## Go CLI profiles
+
+| Consumer | Profiles |
+| --- | --- |
+| Standalone Go CLI | `go/all` and `go/cli` |
+| Go GitHub CLI extension | `go/all`, reusable files from `go/cli`, and extension-specific files from `go/gh-extension` |
+
+Map each destination once. Both profiles can also use the language-independent
+Python test metadata pipeline under `python/all`. New Arrow manifests should
+use `go/cli` for the shared readiness script and the portable contributor
+guide, Corkboard, ignore-rule, and Thoth checks. The equivalent legacy
+`go/gh-extension` paths remain available for existing manifests.
+
+### Standalone Go CLI repository checks
+
+Map `go/cli/e2e/repo_organisation/` one file at a time, including
+`__init__.py`. The suite checks repository docs, Go binary and Python E2E
+configuration, local artifacts, and metadata. It requires Git and Python
+3.9 or later. Run from the consumer root:
+
+```sh
+python3 -B -m unittest discover -s e2e/repo_organisation -t e2e -v
+```
+
+Extensions can reuse the portable checks alongside their own configuration,
+README, and workflow checks. When mixing profiles, use the extension
+`__init__.py` if any selected check imports its `extension_name` helper.
+Standalone CLIs use the `cli` initializer and standalone README and
+configuration checks.
+
+Verified in isolated checkouts against the full profile in Flyb and against
+a mix of portable and extension-specific checks in `gh-corkboard`. The
+optional Corkboard layout check skips when a checkout has no local board.
+
+### Shared Go CLI PR readiness
+
+Map `go/cli/ready.sh` to `ready.sh` and run `bash ./ready.sh` on a feature
+branch. It uses Git, GitHub CLI with `gh-flarebyte`, the consumer’s configured
+format and E2E tools, `jscpd`, `scc`, and the configured metadata tools.
+Requirements and checks are otherwise the same as for the legacy extension
+script below. Arrow sync copies file contents. Use Bash explicitly after
+syncing, or restore executable mode with `chmod +x ready.sh`.
+
 ## Go GitHub CLI extension repository checks
 
 `go/gh-extension/e2e/repo_organisation/` contains the shared Python unittest
@@ -101,12 +144,10 @@ Initial consumer: `flarebyte/gh-ludex`.
 
 ## Updating consumers
 
-Change the canonical file here, validate the declared consumers, commit and
-publish the reserve revision, then update each consumer's immutable commit pin.
-Consumer Makefiles should enumerate each source/destination pair explicitly,
-provide read-only `reserve-check` and intentional `reserve-sync` targets, and
-keep sync separate from builds and tests. Sync replaces the listed local files.
-Use a dedicated empty Arrow mapping config so global working-tree mappings
-cannot override a pinned remote source. Do not automatically reverse-sync local
-changes. `gh-arrow` is the initial consumer with managed Makefile sync targets;
-other verified copies have not been migrated to managed sync by this change.
+Change the canonical file here and validate it against compatible consumers.
+Publish the Reserve revision before updating consumers that read the default
+branch remotely. Consumer manifests should map each source and destination
+explicitly. Use `gh arrow sync check` to audit drift, `gh arrow sync diff`
+to review it, and `gh arrow sync` to apply it separately from builds and
+tests. Sync replaces the listed local files. Existing consumers on older
+pin-based workflows can migrate separately.
