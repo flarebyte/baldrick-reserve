@@ -84,7 +84,11 @@ guide, Corkboard, ignore-rule, and Thoth checks. The equivalent legacy
 
 Map `go/cli/e2e/repo_organisation/` one file at a time, including
 `__init__.py`. The suite checks repository docs, Go binary and Python E2E
-configuration, local artifacts, and metadata. It requires Git and Python
+configuration, local artifacts, and metadata. The GitHub safeguards require
+default-branch protection, squash merge, automatic branch deletion, enforced
+coverage, and a pull-request workflow named `ci.yml` with a job named
+`CI passed`. Verify that check on a real pull request before applying the
+declared rulesets. It requires Git and Python
 3.9 or later. Run from the consumer root:
 
 ```sh
@@ -94,8 +98,9 @@ python3 -B -m unittest discover -s e2e/repo_organisation -t e2e -v
 Extensions can reuse the portable checks alongside their own configuration,
 README, and workflow checks. When mixing profiles, use the extension
 `__init__.py` if any selected check imports its `extension_name` helper.
-Standalone CLIs use the `cli` initializer and standalone README and
-configuration checks.
+Standalone CLIs use the `cli` initializer and standalone README,
+configuration, and workflow checks. The CLI workflow check covers PR CI.
+Extensions can keep their own checks for manual release workflow triggers.
 
 Verified in isolated checkouts against the full profile in Flyb and against
 a mix of portable and extension-specific checks in `gh-corkboard`. The
