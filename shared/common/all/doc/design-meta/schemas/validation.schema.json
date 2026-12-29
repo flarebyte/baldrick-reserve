@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design field validation rules",
+  "type": "object",
+  "required": [
+    "columns",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "const": [
+        "field",
+        "type",
+        "required",
+        "min",
+        "max",
+        "unit",
+        "description"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "field",
+          "type",
+          "required",
+          "min",
+          "max",
+          "unit",
+          "description"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "field": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "type": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "required": {
+            "enum": [
+              "yes",
+              "no"
+            ]
+          },
+          "min": {
+            "type": "string",
+            "pattern": "^(?:-?[0-9]+)?$"
+          },
+          "max": {
+            "type": "string",
+            "pattern": "^(?:-?[0-9]+)?$"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  }
+}

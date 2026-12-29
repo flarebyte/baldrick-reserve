@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design responsibilities",
+  "type": "object",
+  "required": [
+    "columns",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "const": [
+        "id",
+        "purpose_and_scope",
+        "expected_behaviour",
+        "inputs",
+        "outputs",
+        "data_and_state_ownership",
+        "rules_and_invariants",
+        "interactions_and_dependencies",
+        "boundaries",
+        "concept"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "purpose_and_scope",
+          "expected_behaviour",
+          "inputs",
+          "outputs",
+          "data_and_state_ownership",
+          "rules_and_invariants",
+          "interactions_and_dependencies",
+          "boundaries",
+          "concept"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "purpose_and_scope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "expected_behaviour": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "inputs": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "outputs": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "data_and_state_ownership": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "rules_and_invariants": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "interactions_and_dependencies": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "boundaries": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "concept": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)*$"
+          }
+        }
+      }
+    }
+  }
+}

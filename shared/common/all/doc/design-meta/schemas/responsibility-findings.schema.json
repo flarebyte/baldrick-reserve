@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Design responsibility findings",
+  "type": "object",
+  "required": [
+    "columns",
+    "rows"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "columns": {
+      "const": [
+        "id",
+        "kind",
+        "responsibility_ids",
+        "finding",
+        "clarification",
+        "concept"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "responsibility_ids",
+          "finding",
+          "clarification",
+          "concept"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "kind": {
+            "enum": [
+              "overlap",
+              "implicit-dependency",
+              "ambiguity",
+              "gap"
+            ]
+          },
+          "responsibility_ids": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "finding": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "clarification": {
+            "type": "string"
+          },
+          "concept": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*)*$"
+          }
+        }
+      }
+    }
+  }
+}
