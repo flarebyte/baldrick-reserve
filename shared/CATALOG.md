@@ -149,6 +149,8 @@ GitHub repository settings and `gh arrow sync check` to check shared files
 for drift. It runs `gh dependency-pulse list go --check` to assess direct Go
 dependencies before checking the current branch. The repository audit and
 dependency check require network access.
+Checkouts with `.gh-directory-canopy.cue` also need the Directory Canopy
+extension and run `gh directory-canopy run --all`.
 
 Initial consumer: `flarebyte/gh-ludex`.
 
