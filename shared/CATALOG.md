@@ -139,15 +139,16 @@ may need to align their repository configuration before adopting the suite.
 ## Go GitHub CLI extension PR readiness
 
 Map `go/gh-extension/ready.sh` to `ready.sh` in the consumer checkout.
-Run `bash ./ready.sh` with Git and the Flarebyte and Arrow GitHub CLI
-extensions installed. The checkout needs a local `main` or `origin/main`
+Run `bash ./ready.sh` with Git and the Flarebyte, Arrow, and Dependency Pulse
+GitHub CLI extensions installed. The checkout needs a local `main` or `origin/main`
 for comparison, a release version configured in Flarebyte, and a
 `sync.gh-arrow.cue` manifest. The script runs Flarebyte formatting, lint,
 coverage, duplicate-code detection, complexity, metadata, end-to-end tests,
 and the version comparison. It also runs `gh flarebyte repo audit` to audit
 GitHub repository settings and `gh arrow sync check` to check shared files
-for drift before checking the current branch. Repository audit requires
-GitHub access.
+for drift. It runs `gh dependency-pulse list go --check` to assess direct Go
+dependencies before checking the current branch. The repository audit and
+dependency check require network access.
 
 Initial consumer: `flarebyte/gh-ludex`.
 
