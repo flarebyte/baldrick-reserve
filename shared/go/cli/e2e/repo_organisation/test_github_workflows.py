@@ -36,6 +36,7 @@ class GitHubWorkflowsTest(unittest.TestCase):
         self.assertIn("gh flarebyte lint", workflow)
         self.assertRegex(workflow, r"ruff==[0-9]+\.[0-9]+\.[0-9]+")
         self.assertIn("gh flarebyte test", workflow)
+        self.assertIn("gh flarebyte build", workflow)
         self.assertIn("gh flarebyte e2e", workflow)
 
         jobs = re.search(r"(?ms)^jobs:[ \t]*\n(.*?)(?=^\S[^\n]*:|\Z)", workflow)
