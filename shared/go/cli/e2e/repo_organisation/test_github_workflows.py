@@ -35,8 +35,7 @@ class GitHubWorkflowsTest(unittest.TestCase):
         self.assertRegex(trigger[1], r"(?m)^\s+branches:\s*\[\"main\"\]$")
         self.assertIn("gh flarebyte lint", workflow)
         self.assertRegex(workflow, r"ruff==[0-9]+\.[0-9]+\.[0-9]+")
-        self.assertIn("go vet ./...", workflow)
-        self.assertIn("go test -race ./...", workflow)
+        self.assertIn("gh flarebyte test", workflow)
         self.assertIn("gh flarebyte e2e", workflow)
 
         jobs = re.search(r"(?ms)^jobs:[ \t]*\n(.*?)(?=^\S[^\n]*:|\Z)", workflow)
