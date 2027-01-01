@@ -154,6 +154,20 @@ extension and run `gh directory-canopy run --all`.
 
 Initial consumer: `flarebyte/gh-ludex`.
 
+The extension script also runs `gh flarebyte doc` when `doc/` contains a Flyb
+or Seer manifest. It lints `doc/design-meta/app.flyb.cue` before generation
+when that manifest exists. Install Flyb or Seer for the manifests in use.
+
+## Shared Flyb design table schemas
+
+`common/all/doc/design-meta/schemas/` provides reusable JSON Schema Draft
+2020-12 contracts for Flyb CSV notes. The build artifacts, command exit codes,
+command feedback, and command success schemas are verified in
+`flarebyte/gh-flarebyte`. Map only the schemas whose CSV columns and meanings
+match the consumer's tables. Verify with
+`flyb lint documents --config doc/design-meta/app.flyb.cue`. No executable
+modes are required.
+
 ## Updating consumers
 
 Change the canonical file here and validate it against compatible consumers.
